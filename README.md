@@ -1,46 +1,9 @@
-# bingle_shop
+# Bingle Shop
 
-## Table of Contents
+*July–August 2022*
 
-- [About](#about)
-- [Getting Started](#getting_started)
-- [Usage](#usage)
-- [Contributing](../CONTRIBUTING.md)
+I built this shop API for the Gold assessment at Binar Academy. I used Express for the routes and Sequelize to model users, items, and orders in PostgreSQL.
 
-## About <a name = "about"></a>
+The part worth reading is how an order fits together. An [order](models/orders.model.js) can contain several [items](models/items.model.js). The [order item](models/orderItems.model.js) records how many of each the customer ordered.
 
-Simple e-commerce API. build for passing an assesment of Binar Academy Gold level.
-
-## Getting Started <a name = "getting_started"></a>
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See [deployment](#deployment) for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-What things you need to install the software and how to install them.
-
-```
-npx sequelize migration:generate --name create-users
-```
-
-### Installing
-
-A step by step series of examples that tell you how to get a development env running.
-
-Say what the step will be
-
-```
-Give the example
-```
-
-And repeat
-
-```
-until finished
-```
-
-End with an example of getting some data out of the system or using it for a little demo.
-
-## Usage <a name = "usage"></a>
-
-Add notes about how to use the system.
+One of my [last fixes](https://github.com/hematenergi/bingle_shop/commit/83d0535fdb04a697b0075842664c341dad2409fa) changed the stock check in the order controller. I had been comparing each product’s stock with the total quantity of every item in the cart. That meant adding a shirt could change whether a pair of shoes appeared to be in stock.
